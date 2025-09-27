@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "question": "What is the main purpose of a university library?",
+    "options": [
+      "To store books only",
+      "To provide study spaces and research resources",
+      "To host social events",
+      "To serve food"
+    ],
+    "correct": 1,
+    "location": "Library"
+  },
+  {
+    "id": 2,
+    "question": "What is typically served in a campus mess?",
+    "options": [
+      "Only breakfast",
+      "Meals for students and staff",
+      "Only snacks",
+      "Coffee and tea only"
+    ],
+    "correct": 1,
+    "location": "Mess"
+  },
+  {
+    "id": 3,
+    "question": "What equipment is commonly found in university labs?",
+    "options": [
+      "Only computers",
+      "Scientific instruments and research equipment",
+      "Only books",
+      "Only chairs"
+    ],
+    "correct": 1,
+    "location": "Labs"
+  },
+  {
+    "id": 4,
+    "question": "What is the main purpose of a campus cafe?",
+    "options": [
+      "Only for meetings",
+      "To provide food, drinks, and social space",
+      "Only for studying",
+      "Only for storage"
+    ],
+    "correct": 1,
+    "location": "Cafe"
+  },
+  {
+    "id": 5,
+    "question": "What is an atrium typically used for?",
+    "options": [
+      "Only for storage",
+      "As a central gathering space with natural light",
+      "Only for parking",
+      "Only for offices"
+    ],
+    "correct": 1,
+    "location": "Atrium"
+  },
+  {
+    "id": 6,
+    "question": "How many books can a typical university library hold?",
+    "options": [
+      "Less than 1000",
+      "Tens of thousands to millions",
+      "Exactly 5000",
+      "Only 100"
+    ],
+    "correct": 1,
+    "location": "Library"
+  },
+  {
+    "id": 7,
+    "question": "What is the primary function of a campus mess hall?",
+    "options": [
+      "To store food",
+      "To provide nutritious meals to students",
+      "To host parties",
+      "To sell books"
+    ],
+    "correct": 1,
+    "location": "Mess"
+  },
+  {
+    "id": 8,
+    "question": "What safety equipment is essential in university labs?",
+    "options": [
+      "Only computers",
+      "Safety goggles, lab coats, and emergency equipment",
+      "Only chairs",
+      "Only books"
+    ],
+    "correct": 1,
+    "location": "Labs"
+  }
+]

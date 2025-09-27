@@ -1,0 +1,58 @@
+[
+  {
+    "id": 1,
+    "name": "Alex Chen",
+    "coins": 150,
+    "rank": 1,
+    "avatar": "👨‍💻"
+  },
+  {
+    "id": 2,
+    "name": "Sarah Johnson",
+    "coins": 140,
+    "rank": 2,
+    "avatar": "👩‍🎓"
+  },
+  {
+    "id": 3,
+    "name": "Mike Rodriguez",
+    "coins": 130,
+    "rank": 3,
+    "avatar": "👨‍🔬"
+  },
+  {
+    "id": 4,
+    "name": "Emma Wilson",
+    "coins": 120,
+    "rank": 4,
+    "avatar": "👩‍💼"
+  },
+  {
+    "id": 5,
+    "name": "David Kim",
+    "coins": 110,
+    "rank": 5,
+    "avatar": "👨‍🎨"
+  },
+  {
+    "id": 6,
+    "name": "Lisa Park",
+    "coins": 100,
+    "rank": 6,
+    "avatar": "👩‍⚕️"
+  },
+  {
+    "id": 7,
+    "name": "James Brown",
+    "coins": 90,
+    "rank": 7,
+    "avatar": "👨‍🏫"
+  },
+  {
+    "id": 8,
+    "name": "You",
+    "coins": 0,
+    "rank": 8,
+    "avatar": "🎮"
+  }
+]

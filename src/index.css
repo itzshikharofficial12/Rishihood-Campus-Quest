@@ -1,0 +1,189 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;600;700&family=Lato:wght@300;400;700;900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background: linear-gradient(135deg, #0a0a0a 0%, #2c2c2c 50%, #1a1a2e 100%);
+    color: #e5e5e5;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Lato', sans-serif;
+    font-weight: 700;
+    color: #ffffff;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-electric-cyan to-neon-blue text-space-black px-6 py-3 rounded-lg font-semibold hover:from-neon-blue hover:to-electric-cyan transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-electric-cyan/25;
+  }
+  
+  .btn-secondary {
+    @apply bg-gradient-to-r from-vibrant-purple to-magenta text-text-white px-6 py-3 rounded-lg font-semibold hover:from-magenta hover:to-vibrant-purple transition-all duration-300 transform hover:scale-105 hover:shadow-lg hover:shadow-vibrant-purple/25;
+  }
+  
+  .btn-cta {
+    @apply bg-gradient-to-r from-neon-orange to-bright-yellow text-space-black px-8 py-4 rounded-lg font-bold text-lg hover:from-bright-yellow hover:to-neon-orange transition-all duration-300 transform hover:scale-105 hover:shadow-xl hover:shadow-neon-orange/30;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 transform hover:scale-105 hover:shadow-xl;
+  }
+  
+  .gradient-bg {
+    @apply bg-gradient-to-br from-midnight-blue via-dark-navy to-space-black;
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-electric-cyan to-neon-blue bg-clip-text text-transparent;
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-gradient-to-r from-vibrant-purple to-magenta bg-clip-text text-transparent;
+  }
+  
+  .skill-module {
+    @apply bg-dark-charcoal/80 backdrop-blur-sm rounded-xl p-6 shadow-lg border border-soft-blue/20 hover:border-electric-cyan/50 hover:shadow-xl hover:shadow-electric-cyan/10 transition-all duration-300 transform hover:scale-105 hover:-translate-y-1;
+  }
+  
+  .progress-bar {
+    @apply w-full bg-dark-slate rounded-full h-2 overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-gradient-to-r from-electric-cyan to-neon-blue rounded-full transition-all duration-1000 ease-out;
+  }
+  
+  .professional-card {
+    @apply bg-dark-charcoal/60 backdrop-blur-sm rounded-xl shadow-lg border border-soft-blue/20 p-6 transition-all duration-300 hover:shadow-xl hover:shadow-electric-cyan/10;
+  }
+  
+  .section-padding {
+    @apply py-16 px-4 sm:px-6 lg:px-8;
+  }
+  
+  .container-custom {
+    @apply max-w-7xl mx-auto;
+  }
+  
+  .nav-link {
+    @apply text-text-light-grey hover:text-electric-cyan font-medium transition-colors duration-200;
+  }
+  
+  .nav-link-active {
+    @apply text-electric-cyan font-semibold;
+  }
+  
+  .glass-effect {
+    @apply bg-dark-charcoal/40 backdrop-blur-md border border-soft-blue/20;
+  }
+  
+  .neon-glow {
+    @apply shadow-lg shadow-electric-cyan/20;
+  }
+  
+  .neon-glow-purple {
+    @apply shadow-lg shadow-vibrant-purple/20;
+  }
+  
+  .neon-glow-orange {
+    @apply shadow-lg shadow-neon-orange/20;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Custom scrollbar for webkit browsers */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #00ffff, #0080ff);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #0080ff, #00ffff);
+}
+
+/* Professional animations */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-up {
+  animation: slideUp 0.6s ease-out;
+}
+
+.scale-in {
+  animation: scaleIn 0.5s ease-out;
+}
+
+/* Professional hover effects */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 255, 255, 0.1);
+}
+
+/* Professional focus states */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-electric-cyan focus:ring-offset-2 focus:ring-offset-space-black;
+}
+
+/* Professional text selection */
+::selection {
+  background-color: #00ffff;
+  color: #0a0a0a;
+}
+
+/* Professional loading states */
+.loading-skeleton {
+  background: linear-gradient(90deg, #2c2c2c 25%, #1a1a2e 50%, #2c2c2c 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Neon glow effects */
+.neon-text {
+  text-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+}
+
+.neon-border {
+  box-shadow: 0 0 5px currentColor, 0 0 10px currentColor, 0 0 15px currentColor;
+}
