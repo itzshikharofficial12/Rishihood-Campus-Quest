@@ -1,6 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
+// Background image for the map section (Google Drive direct thumbnail URL)
+// Make sure the Drive file is shared: Anyone with the link can view
+const backgroundImageUrl = 'https://drive.google.com/thumbnail?id=1YJiJBvXkbRcvTEiqXr6dLJk8RQeuNO2Y&sz=w2000';
+
 const CampusMap = ({ onNavigate }) => {
   const locations = [
     {
@@ -89,76 +93,29 @@ const CampusMap = ({ onNavigate }) => {
           </p>
         </motion.div>
 
-        {/* Map Container */}
+        {/* Map Container */
+        }
         <motion.div 
           variants={itemVariants}
           className="relative bg-gradient-to-br from-midnight-blue to-dark-navy rounded-2xl p-8 shadow-2xl border border-electric-cyan/30"
         >
-          {/* Campus Map Background */}
-          <div className="relative w-full h-96 sm:h-[500px] bg-gradient-to-br from-space-black/50 to-midnight-blue/50 rounded-xl overflow-hidden">
-            {/* Grid Pattern */}
-            <div className="absolute inset-0 opacity-20">
-              <div className="w-full h-full" style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M20 20c0-5.523-4.477-10-10-10s-10 4.477-10 10 4.477 10 10 10 10-4.477 10-10zm-10-9c4.971 0 9 4.029 9 9s-4.029 9-9 9-9-4.029-9-9 4.029-9 9-9z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
-                backgroundSize: '40px 40px'
-              }}></div>
-            </div>
-
-            {/* Campus Buildings */}
-            <div className="absolute inset-0">
-              {/* Main Building */}
-              <div className="absolute top-1/4 left-1/4 w-32 h-24 bg-gradient-to-br from-electric-cyan/30 to-neon-blue/30 rounded-lg border border-electric-cyan/50"></div>
-              <div className="absolute top-1/3 left-1/3 w-24 h-16 bg-gradient-to-br from-vibrant-purple/30 to-magenta/30 rounded-lg border border-vibrant-purple/50"></div>
-              <div className="absolute top-1/2 left-1/2 w-28 h-20 bg-gradient-to-br from-neon-orange/30 to-bright-yellow/30 rounded-lg border border-neon-orange/50"></div>
-            </div>
-
-            {/* Location Markers */}
-            {locations.map((location, index) => (
-              <motion.button
-                key={location.id}
-                variants={itemVariants}
-                whileHover={{ scale: 1.1, y: -5 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => onNavigate('location', location)}
-                className={`absolute transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 bg-gradient-to-br ${location.color} rounded-full flex items-center justify-center shadow-lg hover:shadow-xl transition-all duration-300 border-2 border-white/20 hover:border-white/40`}
-                style={{
-                  left: `${location.position.x}%`,
-                  top: `${location.position.y}%`,
-                }}
-              >
-                <span className="text-2xl">{location.icon}</span>
-              </motion.button>
-            ))}
-
-            {/* Connection Lines */}
-            <svg className="absolute inset-0 w-full h-full pointer-events-none">
-              {locations.map((location, index) => {
-                if (index === 0) return null;
-                const prevLocation = locations[index - 1];
-                return (
-                  <motion.line
-                    key={`line-${index}`}
-                    initial={{ pathLength: 0 }}
-                    animate={{ pathLength: 1 }}
-                    transition={{ duration: 1, delay: index * 0.2 }}
-                    x1={`${prevLocation.position.x}%`}
-                    y1={`${prevLocation.position.y}%`}
-                    x2={`${location.position.x}%`}
-                    y2={`${location.position.y}%`}
-                    stroke="url(#gradient)"
-                    strokeWidth="2"
-                    strokeDasharray="5,5"
-                    opacity="0.6"
-                  />
-                );
-              })}
-              <defs>
-                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#00ffff" />
-                  <stop offset="100%" stopColor="#0080ff" />
-                </linearGradient>
-              </defs>
-            </svg>
+          {/* Campus Map Background (fixed, fit image fully inside box) */}
+          <div className="relative w-full h-96 sm:h-[500px] rounded-xl overflow-hidden bg-space-black/40">
+            <img
+              src={backgroundImageUrl}
+              alt="Campus map"
+              className="absolute inset-0 w-full h-full object-contain select-none"
+              referrerPolicy="no-referrer"
+              draggable={false}
+              onError={(e) => {
+                const parent = e.currentTarget.parentElement;
+                if (parent) {
+                  e.currentTarget.style.display = 'none';
+                  parent.style.background = 'linear-gradient(135deg, rgba(10,10,10,0.7), rgba(26,26,46,0.7))';
+                }
+              }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-br from-space-black/10 to-midnight-blue/10 pointer-events-none"></div>
           </div>
 
           {/* Location Info Cards */}

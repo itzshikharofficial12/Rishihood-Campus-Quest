@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import ModernLogo from './ModernLogo';
 
 const Header = ({ isDarkMode, toggleTheme }) => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -43,23 +44,8 @@ const Header = ({ isDarkMode, toggleTheme }) => {
       <nav className="container-custom">
         <div className="flex items-center justify-between h-16 px-4 sm:px-6 lg:px-8">
           {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            className="flex items-center space-x-3"
-          >
-            <motion.div
-              whileHover={{ rotate: 360 }}
-              transition={{ duration: 0.5 }}
-              className="w-10 h-10 bg-gradient-to-r from-electric-cyan to-neon-blue rounded-lg flex items-center justify-center shadow-lg neon-glow"
-            >
-              <span className="text-white font-bold text-lg">CQ</span>
-            </motion.div>
-            <div>
-              <span className="text-2xl font-bold text-text-white" style={{ fontFamily: 'Lato, sans-serif' }}>
-                CampusQuest
-              </span>
-              <div className="text-xs text-text-light-grey -mt-1">Professional Platform</div>
-            </div>
+          <motion.div whileHover={{ scale: 1.02 }} className="flex items-center">
+            <ModernLogo size={22} subtitle="Campus Adventure" />
           </motion.div>
 
           {/* Desktop Navigation */}

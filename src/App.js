@@ -5,6 +5,7 @@ import LocationView from './components/LocationView';
 import Leaderboard from './components/Leaderboard';
 import QuizModal from './components/QuizModal';
 import HowToPlay from './components/HowToPlay';
+import GlassHeader from './components/GlassHeader';
 
 function App() {
   const [currentPage, setCurrentPage] = useState('home');
@@ -74,6 +75,8 @@ function App() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-space-black via-midnight-blue to-dark-charcoal">
+      {/* Glass Header */}
+      <GlassHeader currentPage={currentPage} onNavigate={navigateToPage} />
       {/* Coin Balance Display */}
       <div className="fixed top-4 right-4 z-50">
         <div className="bg-electric-cyan/20 backdrop-blur-sm border border-electric-cyan/30 rounded-lg px-4 py-2 shadow-lg">
@@ -84,44 +87,8 @@ function App() {
         </div>
       </div>
 
-      {/* Navigation */}
-      <nav className="fixed top-4 left-4 z-50">
-        <div className="flex space-x-2">
-          <button
-            onClick={() => navigateToPage('home')}
-            className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
-              currentPage === 'home' 
-                ? 'bg-electric-cyan text-space-black' 
-                : 'bg-electric-cyan/20 text-electric-cyan hover:bg-electric-cyan/30'
-            }`}
-          >
-            🏠 Home
-          </button>
-          <button
-            onClick={() => navigateToPage('map')}
-            className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
-              currentPage === 'map' 
-                ? 'bg-electric-cyan text-space-black' 
-                : 'bg-electric-cyan/20 text-electric-cyan hover:bg-electric-cyan/30'
-            }`}
-          >
-            🗺️ Map
-          </button>
-          <button
-            onClick={() => navigateToPage('leaderboard')}
-            className={`px-4 py-2 rounded-lg font-medium transition-all duration-200 ${
-              currentPage === 'leaderboard' 
-                ? 'bg-electric-cyan text-space-black' 
-                : 'bg-electric-cyan/20 text-electric-cyan hover:bg-electric-cyan/30'
-            }`}
-          >
-            🏆 Leaderboard
-          </button>
-        </div>
-      </nav>
-
       {/* Main Content */}
-      <main className="pt-20">
+      <main className="pt-28">
         {renderCurrentPage()}
       </main>
 
